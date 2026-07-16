@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <title>Kakuro — Cross Sums</title>
+  <meta name="theme-color" content="#0f1220" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Kakuro" />
+  <link rel="apple-touch-icon" href="icons/icon-180.png" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- ── Start screen ─────────────────────────────────────────── -->
+    <section id="start-screen" class="screen">
+      <div class="brand">
+        <div class="bolt">⚡</div>
+        <h1>KAKURO</h1>
+        <p class="tag">Cross-sums. No guessing. Pure logic.</p>
+      </div>
+      <div id="tier-list" class="tier-list"><!-- tier buttons injected --></div>
+      <button id="continue-btn" class="ghost-btn" hidden>Continue saved game</button>
+      <button id="rules-link" class="link-btn">How to play</button>
+    </section>
+
+    <!-- ── Game screen ──────────────────────────────────────────── -->
+    <section id="game-screen" class="screen" hidden>
+      <header class="game-header">
+        <button id="back-btn" class="icon-btn" aria-label="Back to menu">‹</button>
+        <div class="head-mid">
+          <span id="tier-label" class="tier-label">Flicker</span>
+          <span id="timer" class="timer">0:00</span>
+        </div>
+        <button id="new-btn" class="icon-btn" aria-label="New puzzle">⟳</button>
+      </header>
+
+      <div id="board-wrap">
+        <div id="board" role="grid" aria-label="Kakuro board"></div>
+      </div>
+
+      <div id="message" class="message" aria-live="polite"></div>
+
+      <div class="controls">
+        <div id="keypad" class="keypad"><!-- digit keys injected --></div>
+        <div class="tools">
+          <button id="erase-btn" class="tool-btn">⌫ Erase</button>
+          <button id="pencil-btn" class="tool-btn" aria-pressed="false">✎ Notes</button>
+          <button id="hint-btn" class="tool-btn">💡 Hint</button>
+          <button id="check-btn" class="tool-btn">✓ Check</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Rules modal ──────────────────────────────────────────── -->
+    <div id="rules-modal" class="modal" hidden>
+      <div class="modal-card">
+        <h2>How to play</h2>
+        <ul>
+          <li>Fill every white cell with a digit <b>1–9</b>.</li>
+          <li>A clue like <span class="chip">7\3</span> means the run to its
+            <b>right</b> must sum to 7 (across) and the run <b>below</b> must sum to 3 (down).</li>
+          <li>Within any single run, <b>no digit repeats</b>.</li>
+          <li>Every puzzle has <b>exactly one</b> solution, reachable by logic
+            alone — never guess.</li>
+          <li>Tap a cell, then tap a number. <b>Notes</b> lets you pencil in
+            small candidates. <b>Hint</b> reveals the next forced cell.</li>
+        </ul>
+        <button id="rules-close" class="primary-btn">Got it</button>
+      </div>
+    </div>
+
+    <!-- ── Win modal ────────────────────────────────────────────── -->
+    <div id="win-modal" class="modal" hidden>
+      <div class="modal-card win-card">
+        <div class="spark-burst">⚡</div>
+        <h2>Solved!</h2>
+        <p id="win-detail" class="win-detail"></p>
+        <button id="win-new" class="primary-btn">New puzzle</button>
+        <button id="win-menu" class="ghost-btn">Back to menu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Game logic (plain scripts share one scope; Node guards are skipped here) -->
+  <script src="src/combos.js"></script>
+  <script src="src/board.js"></script>
+  <script src="src/solver.js"></script>
+  <script src="src/generator.js"></script>
+  <script src="src/puzzles.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
